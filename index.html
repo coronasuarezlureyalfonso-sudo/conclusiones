@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conclusiones</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1b2838;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 40px 20px 40px;
+    gap: 16px;
+  }
+
+  #waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .hud-line-top { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, transparent, #1a9fff, #66c0f4, transparent); z-index: 2; }
+
+  .header {
+    position: relative;
+    z-index: 10;
+  }
+  .page-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #66c0f4;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+  }
+  .page-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .page-title span { color: #1a9fff; }
+
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(to right, #1a9fff, #66c0f4);
+    border-radius: 2px;
+    margin-top: 6px;
+    animation: divider-grow 2s ease-in-out infinite alternate;
+  }
+  @keyframes divider-grow {
+    0%   { width: 40px; opacity: 0.6; }
+    100% { width: 80px; opacity: 1; }
+  }
+
+  .grid {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    background: rgba(42,71,94,0.6);
+    border-radius: 10px;
+    padding: 20px 22px;
+    border-left: 4px solid #1a9fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: float 3s ease-in-out infinite;
+  }
+  .card:nth-child(2) { border-left-color: #a4d007; animation-delay: 0.5s; }
+  .card:nth-child(3) { border-left-color: #66c0f4; animation-delay: 1.0s; }
+  .card:nth-child(4) { border-left-color: #66c0f4; animation-delay: 1.5s; }
+  .card:nth-child(5) { border-left-color: #a4d007; animation-delay: 2.0s; }
+  .card:nth-child(6) { border-left-color: #1a9fff; animation-delay: 2.5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-5px); }
+  }
+
+  .card-stat {
+    font-size: 40px;
+    font-weight: 900;
+    color: #1a9fff;
+    line-height: 1;
+  }
+  .card:nth-child(2) .card-stat { color: #a4d007; }
+  .card:nth-child(3) .card-stat { color: #66c0f4; }
+  .card:nth-child(4) .card-stat { color: #66c0f4; }
+  .card:nth-child(5) .card-stat { color: #a4d007; }
+  .card:nth-child(6) .card-stat { color: #1a9fff; }
+
+  .card-finding {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+    margin-top: 6px;
+  }
+
+  .card-rec {
+    font-size: 10px;
+    font-weight: 400;
+    color: #66c0f4;
+    border-top: 1px solid rgba(102,192,244,0.2);
+    padding-top: 8px;
+    line-height: 1.5;
+  }
+  .card-rec strong { color: #ffffff; }
+</style>
+</head>
+<body>
+
+<canvas id="waves"></canvas>
+<div class="hud-line-top"></div>
+
+<div class="header">
+  <div class="page-label">Games Analytics Dashboard</div>
+  <div class="page-title">Conclusiones y <span>Recomendaciones</span></div>
+  <div class="divider"></div>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div>
+      <div class="card-stat">$0</div>
+      <div class="card-finding">El precio no determina el éxito</div>
+    </div>
+    <div class="card-rec"><strong>Recomendación:</strong> Apostar por precio accesible o modelo F2P para maximizar propietarios.</div>
+  </div>
+
+  <div class="card">
+    <div>
+      <div class="card-stat">6B+</div>
+      <div class="card-finding">Action domina en propietarios totales</div>
+    </div>
+    <div class="card-rec"><strong>Recomendación:</strong> Priorizar géneros Action e Indie para alcanzar mayor base de usuarios.</div>
+  </div>
+
+  <div class="card">
+    <div>
+      <div class="card-stat">85%</div>
+      <div class="card-finding">Los Blockbusters tienen reseñas muy positivas</div>
+    </div>
+    <div class="card-rec"><strong>Recomendación:</strong> Cuidar la experiencia del usuario desde el lanzamiento para escalar reseñas.</div>
+  </div>
+
+  <div class="card">
+    <div>
+      <div class="card-stat">&lt;5%</div>
+      <div class="card-finding">Solo el 5% del catálogo es Blockbuster</div>
+    </div>
+    <div class="card-rec"><strong>Recomendación:</strong> Diferenciarse desde el diseño del juego para destacar en un mercado saturado.</div>
+  </div>
+
+  <div class="card">
+    <div>
+      <div class="card-stat">2016</div>
+      <div class="card-finding">Pico de lanzamientos exitosos en Steam</div>
+    </div>
+    <div class="card-rec"><strong>Recomendación:</strong> Analizar tendencias temporales para identificar ventanas de lanzamiento óptimas.</div>
+  </div>
+
+  <div class="card">
+    <div>
+      <div class="card-stat">3x</div>
+      <div class="card-finding">Más revenue con soporte multiplataforma</div>
+    </div>
+    <div class="card-rec"><strong>Recomendación:</strong> Incluir soporte para Windows, Mac y Linux desde el desarrollo inicial.</div>
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById('waves');
+const ctx    = canvas.getContext('2d');
+canvas.width  = window.innerWidth;
+canvas.height = window.innerHeight;
+let t = 0;
+function drawWaves() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  [{color:'rgba(26,159,255,0.05)',amp:50,freq:0.008,speed:0.3,offset:0},
+   {color:'rgba(102,192,244,0.04)',amp:35,freq:0.011,speed:0.5,offset:2},
+   {color:'rgba(164,208,7,0.03)',amp:25,freq:0.006,speed:0.2,offset:4}
+  ].forEach(w => {
+    ctx.beginPath();
+    ctx.moveTo(0, canvas.height/2);
+    for(let x=0;x<=canvas.width;x+=4){
+      const y=canvas.height/2+Math.sin(x*w.freq+t*w.speed+w.offset)*w.amp+Math.sin(x*w.freq*1.6+t*w.speed*1.2+w.offset)*(w.amp*0.4);
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(canvas.width,canvas.height);
+    ctx.lineTo(0,canvas.height);
+    ctx.closePath();
+    ctx.fillStyle=w.color;
+    ctx.fill();
+  });
+  t+=0.025;
+  requestAnimationFrame(drawWaves);
+}
+drawWaves();
+</script>
+</body>
+</html>
